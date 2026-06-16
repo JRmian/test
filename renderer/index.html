@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>🍅 Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- 标题栏 -->
+    <header class="header">
+      <h1 class="app-title">🍅 Pomodoro Timer</h1>
+      <button id="pinBtn" class="icon-btn" title="窗口置顶">📌</button>
+    </header>
+
+    <!-- 计时器区域 -->
+    <section class="timer-section">
+      <div class="timer-ring-container">
+        <svg class="timer-ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90" />
+          <circle class="ring-progress" cx="100" cy="100" r="90" id="progressRing" />
+        </svg>
+        <div class="timer-display">
+          <span class="phase-label" id="phaseLabel">专注时间</span>
+          <span class="countdown" id="countdown">25:00</span>
+          <span class="session-info" id="sessionInfo">第 1 / 4 轮</span>
+        </div>
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">▶</span> 开始
+        </button>
+        <button id="resetBtn" class="btn btn-secondary">
+          <span class="btn-icon">↺</span> 重置
+        </button>
+      </div>
+
+      <!-- 进度圆点 -->
+      <div class="progress-dots" id="progressDots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+      </div>
+    </section>
+
+    <!-- 底部面板：任务 / 统计 -->
+    <section class="panel-section">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tasks">📋 任务列表</button>
+        <button class="tab-btn" data-tab="stats">📊 统计</button>
+      </div>
+
+      <!-- 任务面板 -->
+      <div class="tab-panel active" id="tasksPanel">
+        <div class="task-input-row">
+          <input type="text" id="taskInput" placeholder="添加新任务..." maxlength="120">
+          <button id="addTaskBtn" class="btn btn-small">＋</button>
+        </div>
+        <div class="task-summary">
+          共 <span id="taskCount">0</span> 个任务 · 已完成 <span id="taskDoneCount">0</span> 个
+        </div>
+        <ul class="task-list" id="taskList">
+          <!-- 动态填充 -->
+        </ul>
+        <div class="empty-state" id="tasksEmpty">
+          <span class="empty-icon">📝</span>
+          <p>还没有任务，添加一个吧</p>
+        </div>
+      </div>
+
+      <!-- 统计面板 -->
+      <div class="tab-panel" id="statsPanel">
+        <div class="stats-today">
+          <div class="stat-card">
+            <span class="stat-number" id="todayPomodoros">0</span>
+            <span class="stat-label">今日番茄</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="todayMinutes">0</span>
+            <span class="stat-label">专注分钟</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="totalTasks">0</span>
+            <span class="stat-label">完成任务</span>
+          </div>
+        </div>
+        <h3 class="stats-subtitle">近 7 天统计</h3>
+        <div class="chart-container" id="weeklyChart">
+          <!-- 动态填充 -->
+        </div>
+        <div class="empty-state" id="statsEmpty">
+          <span class="empty-icon">📊</span>
+          <p>完成番茄后这里会显示统计</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提示音源（用 Web Audio API 生成，无需外部文件） -->
+    <audio id="audioBell" style="display:none"></audio>
+  </div>
+
+  <script src="timer.js"></script>
+  <script src="tasks.js"></script>
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
